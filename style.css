@@ -1,0 +1,539 @@
+
+/* =========================================
+   1. IMPORTS & DESIGN TOKENS
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+    /* Brand Colors */
+    --accent: #4caf50;
+    --accent-hover: #3d9140;
+    --accent-glow: rgba(76, 175, 80, 0.2);
+
+    /* Background Colors */
+    --bg-dark: #0a0a0a;
+    --bg-card: rgba(255, 255, 255, 0.04);
+
+    /* Text Colors */
+    --text-light: #f5f5f5;
+    --text-muted: #b3b3b3;
+    --text-dark: #1a1a1a;
+
+    /* Other Variables */
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --radius: 10px;
+    --transition: all 0.3s ease;
+}
+
+
+/* =========================================
+   2. BASE RESET & TYPOGRAPHY
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: clamp(3.2rem, 5vw, 5.2rem);
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 1.4rem;
+}
+
+h2 {
+    font-size: clamp(2.4rem, 3.5vw, 3.4rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.25;
+    margin-bottom: 1.4rem;
+}
+
+h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+p {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.75;
+    margin-bottom: 1.4rem;
+    color: var(--text-muted);
+}
+
+a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.6rem;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* =========================================
+   3. REUSABLE LAYOUT
+   ========================================= */
+
+section {
+    padding: 8rem 8%;
+}
+
+.row {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+}
+
+
+/* =========================================
+   4. HEADER, NAVBAR & HERO SECTION
+   ========================================= */
+
+header {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.65)),
+        url("./images/pic1.jpg") center / cover no-repeat;
+
+    color: var(--text-light);
+
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 2rem 8%;
+    position: relative;
+}
+
+.logo {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    max-height: 70px;
+}
+
+nav box-icon {
+    display: none;
+}
+
+nav ul {
+    list-style: none;
+
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+nav ul li a:hover {
+    color: var(--accent);
+}
+
+/* Hero Content */
+
+.header-content {
+    width: 100%;
+    max-width: 60rem;
+    padding: 0 25px;
+    margin: auto 0;
+}
+
+
+/* =========================================
+   5. ABOUT SECTION
+   ========================================= */
+
+.about-left,
+.about-middle,
+.about-right {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================
+   6. SERVICES SECTION
+   ========================================= */
+
+.about2 {
+    background-color: #222;
+    color: var(--text-light);
+}
+
+.about2-left,
+.about2-right {
+    flex: 1;
+    min-width: 0;
+}
+
+.about2-left h2 {
+    color: #07d118;
+    text-align: center;
+    margin: 10px;
+}
+
+.about2-left p {
+    font-size: 1.5rem;
+    color: whitesmoke;
+    text-align: center;
+}
+
+/* Services Cards Container */
+
+.about2-right .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* Individual Service Card */
+
+.card {
+    flex: 1 1 20rem;
+    min-height: 15rem;
+    padding: 2rem;
+
+    background-color: #060606;
+    border-radius: var(--radius);
+    border: 1px solid green;
+
+    box-shadow: 0 4px 15px rgba(0, 255, 100, 0.2);
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: rgba(0, 255, 100, 0.8);
+    box-shadow: 0 0 20px rgba(0, 255, 100, 0.5);
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    text-align: center;
+}
+
+.card box-icon {
+    display: block;
+    margin: auto;
+}
+
+
+/* =========================================
+   7. TESTIMONIAL SECTION
+   ========================================= */
+
+.testimonial-heading {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Parent container for all testimonial cards */
+
+.testimonial-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+/* Individual Testimonial Card */
+
+.testimonial-card {
+    flex: 1 1 28rem;
+    padding: 2rem;
+
+    background-color: #565454;
+    min-height: 25rem;
+
+    text-align: center;
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    border: 1px solid rgba(0, 255, 100, 0.8);
+    box-shadow: 0 0 15px rgba(0, 255, 100, 0.5);
+    background-color: #0a0a0a;
+    color: green;
+}
+
+/* Customer Details */
+
+.customer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.customer img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid green;
+}
+
+/* Testimonial Stars */
+
+.testimonial-card .stars {
+    text-align: center;
+    color: #FFC107;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   8. CONTACT SECTION
+   ========================================= */
+
+.contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+.header-section {
+    flex: 1;
+    min-width: 0;
+}
+
+.header-section p {
+    color: white;
+}
+
+/* Contact Form */
+
+.contact-form {
+    flex: 1;
+    min-width: 0;
+
+    background-color: rgba(86, 84, 84, 0.5);
+    padding: 3rem 5rem;
+
+    border-radius: 15px;
+    border: 1px solid rgba(188, 249, 181, 0.856);
+
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+form {
+    margin-top: 2.8rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    max-width: 44rem;
+}
+
+/* Form Inputs */
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 1.3rem 1.8rem;
+
+    font-family: inherit;
+    font-size: 1.5rem;
+    color: var(--text-light);
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+
+    transition: var(--transition);
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+input::placeholder,
+textarea::placeholder {
+    font-size: 1.4rem;
+    color: #cccccc;
+}
+
+/* Submit Button */
+
+button[type="submit"] {
+    width: fit-content;
+    margin-top: 0.4rem;
+    padding: 1rem 2rem;
+
+    height: 50px;
+
+    background-color: green;
+    border: 2px solid green;
+    border-radius: 5px;
+
+    color: white;
+    font-size: 2rem;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+button[type="submit"]:hover {
+    background-color: transparent;
+    color: var(--accent);
+}
+
+
+/* =========================================
+   9. RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .about2 .row {
+        flex-direction: column;
+        gap: 4rem;
+    }
+
+    .contact {
+        gap: 3rem;
+    }
+}
+
+
+/* Mobile Devices */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 6rem 6%;
+    }
+
+    .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Mobile Navigation */
+
+    nav {
+        padding: 2rem 6%;
+    }
+
+    nav box-icon {
+        display: block;
+        cursor: pointer;
+        z-index: 20;
+    }
+
+    nav ul {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        background: #ffffff;
+        padding: 2rem;
+
+        flex-direction: column;
+        gap: 1.6rem;
+
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        z-index: 10;
+    }
+
+    nav ul.showmenu {
+        display: flex;
+    }
+
+    nav ul li a {
+        color: var(--text-dark);
+        font-weight: 600;
+    }
+
+    .header-content {
+        padding: 3rem 6% 5rem;
+    }
+
+    /* Stack Contact Elements */
+
+    .contact {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3rem;
+    }
+
+    .contact-form {
+        padding: 3rem 2rem;
+    }
+
+    form {
+        max-width: 100%;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+    }
+}
+
+
+/* Small Phones */
+
+@media (max-width: 500px) {
+
+    .about2-right .row {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
